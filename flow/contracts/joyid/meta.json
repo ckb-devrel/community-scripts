@@ -45,23 +45,23 @@
       "cell_dep": {
         "out_point": {
           "index": "0x0",
-          "tx_hash": "0x4dcf3f3b09efac8995d6cbee87c5345e812d310094651e0c3d9a730f32dc9263"
+          "tx_hash": "0x952c690b8547dea50bfc5dbbf291120fd3a5e1b74af80f0dbaa2db2eb6a01888"
         },
         "dep_type": "dep_group"
       },
       "code_cell": {
         "index": "0x0",
-        "tx_hash": "0x4a596d31dc35e88fb1591debbf680b04a44b4a434e3a94453c21ea8950ffb4d9"
+        "tx_hash": "0x862537e61bfb73ce065ec7e7b3a5807d36cf2fdc9d41a215e265ddcfd51fcd8a"
       },
       "type_script": {
         "args": "0x1c9fc299ba0570d077b4d7fb9acff1ccc0de69d369942d82678bae937c44ec30",
         "code_hash": "0x00000000000000000000000000000000000000000000000000545950455f4944",
         "hash_type": "type"
       },
-      "data_hash": "0xd2c0f2f621a337007e046f0ed65f8fe29112c32a00ea1e43c2f8059fd42ca6d7",
-      "deploy_tx": "0x4a596d31dc35e88fb1591debbf680b04a44b4a434e3a94453c21ea8950ffb4d9",
-      "deploy_block": 18149041
+      "data_hash": "0x7821abbf9119f9accc9ba81c4f5d90b69afc4efeaf5886ecf31b2198b10806b7",
+      "deploy_tx": "0x862537e61bfb73ce065ec7e7b3a5807d36cf2fdc9d41a215e265ddcfd51fcd8a",
+      "deploy_block": 23340193
     }
   ],
-  "checked_at": "2026-10-20"
+  "checked_at": "2026-12-14"
 }

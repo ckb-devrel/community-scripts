@@ -4,8 +4,8 @@
     "en": "Session lock (session-key lock) Constraints"
   },
   "subtitle": {
-    "zh": "来源：luongthanhtung03/ckb-session-kit @ f51f07c / contracts/session-lock/src/main.rs　·　testnet 0xab41…08ce (data2)　·　社区项目，仅测试网",
-    "en": "Source: luongthanhtung03/ckb-session-kit @ f51f07c / contracts/session-lock/src/main.rs　·　testnet 0xab41…08ce (data2)　·　community project, testnet only"
+    "zh": "来源：luongthanhtung03/ckb-session-kit @ 7a7820d / contracts/session-lock/src/main.rs　·　testnet 0x9007…652b (data2)　·　legacy 0xab41…08ce 仍匹配　·　社区项目，仅测试网",
+    "en": "Source: luongthanhtung03/ckb-session-kit @ 7a7820d / contracts/session-lock/src/main.rs　·　testnet 0x9007…652b (data2)　·　legacy 0xab41…08ce still matched　·　community project, testnet only"
   },
   "transitions": [
     {
@@ -48,8 +48,8 @@
       "layouts": [
         {
           "label": {
-            "zh": "lock.args 字节布局（80 / 112 / 128 / 160B）",
-            "en": "lock.args byte layout (80 / 112 / 128 / 160B)"
+            "zh": "lock.args 字节布局（80 / 112 / 128 / 160B；0x9007 另可在末尾加 8B deadline → 88 / 120 / 136 / 168B）",
+            "en": "lock.args byte layout (80 / 112 / 128 / 160B; on 0x9007 an 8B deadline may follow → 88 / 120 / 136 / 168B)"
           },
           "layout": [
             {
@@ -116,8 +116,8 @@
               "name": "recipient / token…",
               "size": "0/32/48/80B",
               "role": {
-                "zh": "80B：无；112B：recipient(32)；128B：token_type_hash(32)+max_per_tx_token u128(16)；160B：token + recipient",
-                "en": "80B: none; 112B: recipient(32); 128B: token_type_hash(32)+max_per_tx_token u128(16); 160B: token + recipient"
+                "zh": "80B：无；112B：recipient(32)；128B：token_type_hash(32)+max_per_tx_token u128(16)；160B：token + recipient。0x9007：任一布局末尾可再加 deadline u64 LE(8)，即 88 / 120 / 136 / 168B",
+                "en": "80B: none; 112B: recipient(32); 128B: token_type_hash(32)+max_per_tx_token u128(16); 160B: token + recipient. On 0x9007 any layout may end with a deadline u64 LE (8), giving 88 / 120 / 136 / 168B"
               },
               "cons": {
                 "zh": "其它长度 → 10",
@@ -152,8 +152,8 @@
         {
           "field": "args",
           "cond": {
-            "zh": "args 长度 ∈ {80,112,128,160}；script 读取缓冲 256B",
-            "en": "args length ∈ {80,112,128,160}; script buffer 256B"
+            "zh": "0x9007：args 长度 ∈ {80,88,112,120,128,136,160,168}；legacy 0xab41：∈ {80,112,128,160}；script 读取缓冲 256B",
+            "en": "0x9007: args length ∈ {80,88,112,120,128,136,160,168}; legacy 0xab41: ∈ {80,112,128,160}; script buffer 256B"
           },
           "err": "10"
         },
@@ -424,6 +424,87 @@
           "err": "12"
         }
       ]
+    },
+    {
+      "tag": "return",
+      "title": {
+        "zh": "Return 模式（仅 0x9007）：deadline 之后任何人把 session 退回 owner",
+        "en": "Return mode (0x9007 only): after the deadline anyone returns the session to the owner"
+      },
+      "inputs": [
+        {
+          "label": {
+            "zh": "session-lock cell(s)，args 带 deadline（88 / 120 / 136 / 168B）",
+            "en": "session-lock cell(s), args with a deadline (88 / 120 / 136 / 168B)"
+          },
+          "body": {
+            "zh": "Cell{\n  lock: SESSION_LOCK(… ‖ deadline u64 LE),\n  since: {{绝对 since：与 deadline 同标志字节，值 ≥ deadline}}\n}\n// 交易的所有输入都属于本 group；无 owner / session key 输入",
+            "en": "Cell{\n  lock: SESSION_LOCK(… ‖ deadline u64 LE),\n  since: {{absolute since: deadline's flag byte, value ≥ deadline}}\n}\n// every input of the tx is in this group; no owner / session key input"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "zh": "恰好 1 个输出 → owner",
+            "en": "exactly 1 output → owner"
+          },
+          "body": {
+            "zh": "Cell{\n  lock: {{lock hash = owner_lock_hash}},\n  type: {{无}},\n  data: {{空}}\n}\n// token 会话：token type 且 data 恰 16B，≥ group 的 token",
+            "en": "Cell{\n  lock: {{lock hash = owner_lock_hash}},\n  type: {{none}},\n  data: {{empty}}\n}\n// token session: the token type, exactly 16B data, ≥ the group's tokens"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "field": "inputs",
+          "cond": {
+            "zh": "无 owner / session key 输入，且无 deadline 或 deadline 格式错误（非绝对、epoch、保留位非零、值为 0、时间戳 > 2^35 s）",
+            "en": "no owner / session key input, and no deadline or a malformed one (relative, epoch, reserved bits set, value 0, timestamp > 2^35 s)"
+          },
+          "err": "11"
+        },
+        {
+          "field": "since",
+          "cond": {
+            "zh": "R2：某 group 输入的 since 标志字节与 deadline 不同，或值 < deadline",
+            "en": "R2: a group input's since has a different flag byte than the deadline, or a value < deadline"
+          },
+          "err": "21"
+        },
+        {
+          "field": "inputs",
+          "cond": {
+            "zh": "R1：交易含本 group 以外的输入（代付手续费、其它 session、key cell）",
+            "en": "R1: the tx has an input outside this group (fee payer, another session, key cell)"
+          },
+          "err": "22"
+        },
+        {
+          "field": "type",
+          "cond": {
+            "zh": "R4：group 输入带 type script（token 会话：非 token 的 type）",
+            "en": "R4: a group input has a type script (token session: a type other than the token)"
+          },
+          "err": "18"
+        },
+        {
+          "field": "outputs",
+          "cond": {
+            "zh": "R3：输出不是恰好 1 个、lock ≠ owner、带 type 或 data 非空（token 会话另有 token 规则）",
+            "en": "R3: not exactly 1 output, lock ≠ owner, typed or non-empty data (token session has its own token rules)"
+          },
+          "err": "23"
+        },
+        {
+          "field": "capacity",
+          "cond": {
+            "zh": "R5：Σgroup 输入容量 − 输出容量 > 100,000 shannon（REVOKE_FEE_CAP）",
+            "en": "R5: Σ group input capacity − output capacity > 100,000 shannons (REVOKE_FEE_CAP)"
+          },
+          "err": "24"
+        }
+      ]
     }
   ],
   "notes": [
@@ -432,16 +513,16 @@
       "en": "This lock verifies no signature: owner / session key signatures are checked by their own locks in the same tx (an input with that lock hash counts as authorization)."
     },
     {
-      "zh": "过期时间（expiry）只在链下 SDK 中，链上不检查；撤销 = owner 模式花掉 cell。",
-      "en": "Expiry is off-chain (SDK) only, not enforced on chain; revoking = spending the cell in owner mode."
+      "zh": "过期时间（expiry）本身仍只在链下 SDK 中。0x9007 另有链上 deadline：args 末尾带 deadline 时，deadline 过后任何人都可以用 return 模式把 session 的 cell 退回 owner（无需签名）；owner 与 session 模式在 deadline 前后都不变。撤销 = owner 模式花掉 cell。",
+      "en": "Expiry itself is still off-chain (SDK) only. 0x9007 adds an on-chain deadline: when the args end with a deadline, anyone may use return mode after it to send the session's cells back to the owner (no signature needed); owner and session mode are unchanged before and after the deadline. Revoking = spending the cell in owner mode."
     },
     {
-      "zh": "错误码：1 IndexOutOfBound · 2 ItemMissing · 3 LengthNotEnough · 4 Encoding · 10 BadArgs · 11 NotAuthorized · 12 OutflowExceeded · 13 RecipientNotAllowed · 14 RateLimited · 15 CapacityOverflow · 16 TooManyChangeCells · 17 KeyCellGrew · 18 TypedCell · 19 TokenData · 20 TokenOutflowExceeded。",
-      "en": "Error codes: 1 IndexOutOfBound · 2 ItemMissing · 3 LengthNotEnough · 4 Encoding · 10 BadArgs · 11 NotAuthorized · 12 OutflowExceeded · 13 RecipientNotAllowed · 14 RateLimited · 15 CapacityOverflow · 16 TooManyChangeCells · 17 KeyCellGrew · 18 TypedCell · 19 TokenData · 20 TokenOutflowExceeded."
+      "zh": "错误码：1 IndexOutOfBound · 2 ItemMissing · 3 LengthNotEnough · 4 Encoding · 10 BadArgs · 11 NotAuthorized · 12 OutflowExceeded · 13 RecipientNotAllowed · 14 RateLimited · 15 CapacityOverflow · 16 TooManyChangeCells · 17 KeyCellGrew · 18 TypedCell · 19 TokenData · 20 TokenOutflowExceeded · 21 DeadlineNotReached · 22 ReturnForeignInput · 23 ReturnBadOutput · 24 ReturnFeeExceeded（21–24 仅 0x9007）。",
+      "en": "Error codes: 1 IndexOutOfBound · 2 ItemMissing · 3 LengthNotEnough · 4 Encoding · 10 BadArgs · 11 NotAuthorized · 12 OutflowExceeded · 13 RecipientNotAllowed · 14 RateLimited · 15 CapacityOverflow · 16 TooManyChangeCells · 17 KeyCellGrew · 18 TypedCell · 19 TokenData · 20 TokenOutflowExceeded · 21 DeadlineNotReached · 22 ReturnForeignInput · 23 ReturnBadOutput · 24 ReturnFeeExceeded (21–24 on 0x9007 only)."
     },
     {
-      "zh": "仓库还记录了更早的测试网部署（10/8 0x1ae8…bc20、10/13 0x1cb7…90cd），规则不同，本页不匹配。",
-      "en": "The repo also lists older testnet deployments (8 Oct 0x1ae8…bc20, 13 Oct 0x1cb7…90cd) with different rules; they are not matched here."
+      "zh": "Legacy：14 Oct 部署 0xab41…08ce（deploy tx 0xf3098bdb…77f2:0，block 22736207）已被上游列入 src/lock.ts TESTNET_LEGACY_DEPLOYMENTS，但测试网上仍有它的 live cell，所以本页继续匹配它，按其原规则检查：args 长度只接受 {80,112,128,160}，没有 deadline 和 return 模式。仓库还记录了更早的测试网部署（10/8 0x1ae8…bc20、10/13 0x1cb7…90cd），规则不同，本页不匹配。",
+      "en": "Legacy: the 14 Oct deployment 0xab41…08ce (deploy tx 0xf3098bdb…77f2:0, block 22736207) is listed by upstream in src/lock.ts TESTNET_LEGACY_DEPLOYMENTS, but it still has live cells on testnet, so this page keeps matching it and checks it with its own rules: args length only in {80,112,128,160}, no deadline and no return mode. The repo also lists older testnet deployments (8 Oct 0x1ae8…bc20, 13 Oct 0x1cb7…90cd) with different rules; they are not matched here."
     }
   ]
 }

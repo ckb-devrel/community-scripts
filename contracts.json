@@ -1,6 +1,6 @@
 {
  "generator": "https://github.com/ckb-devrel/community-scripts",
- "commit": "bfc91806500e0da26ef1515edd8ac86274bbdcba",
+ "commit": "2d69a362ab25c3b6bb7535a36be9f72f99647fe5",
  "site": "https://ckb-devrel.github.io/community-scripts/",
  "llms": "https://ckb-devrel.github.io/community-scripts/llms.txt",
  "decoder": "https://ckb-devrel.github.io/community-scripts/decode-tx.js",
@@ -8936,53 +8936,22 @@
     {
      "tag": "token",
      "title": "Token session (128B / 160B, u128 xUDT/sUDT-like amounts)"
-    },
-    {
-     "tag": "return",
-     "title": "Return mode (0x9007 only): after the deadline anyone returns the session to the owner"
     }
    ],
    "match": [
     {
-     "code_hash": "0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b",
-     "hash_type": "data2",
-     "network": "testnet",
-     "src": "ckb-session-kit src/lock.ts TESTNET_DEPLOYMENT, deployment/testnet.json"
-    },
-    {
      "code_hash": "0xab419466529ea479590d4be7b23580ce2ddc640ba902735c9ad9a22dc64c08ce",
      "hash_type": "data2",
      "network": "testnet",
-     "src": "legacy (14 Oct 2026, before the deadline return path): ckb-session-kit src/lock.ts TESTNET_LEGACY_DEPLOYMENTS"
+     "src": "ckb-session-kit src/lock.ts TESTNET_DEPLOYMENT, deployment/testnet.json, docs/SECURITY-EVIDENCE.md"
     }
    ],
    "deployments": [
     {
      "network": "testnet",
-     "code_hash": "0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b",
-     "hash_type": "data2",
-     "constant_source": "ckb-session-kit src/lock.ts TESTNET_DEPLOYMENT, deployment/testnet.json",
-     "cell_dep": {
-      "out_point": {
-       "index": "0x0",
-       "tx_hash": "0x33675bdaab6590e3b6ca071c0bfc35e301850fbcfbc5792fbe74ce0859f35360"
-      },
-      "dep_type": "code"
-     },
-     "code_cell": {
-      "index": "0x0",
-      "tx_hash": "0x33675bdaab6590e3b6ca071c0bfc35e301850fbcfbc5792fbe74ce0859f35360"
-     },
-     "type_script": null,
-     "data_hash": "0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b",
-     "deploy_tx": "0x33675bdaab6590e3b6ca071c0bfc35e301850fbcfbc5792fbe74ce0859f35360",
-     "deploy_block": 23320047
-    },
-    {
-     "network": "testnet",
      "code_hash": "0xab419466529ea479590d4be7b23580ce2ddc640ba902735c9ad9a22dc64c08ce",
      "hash_type": "data2",
-     "constant_source": "legacy (14 Oct 2026, before the deadline return path; still has live cells on testnet): ckb-session-kit src/lock.ts TESTNET_LEGACY_DEPLOYMENTS",
+     "constant_source": "ckb-session-kit src/lock.ts TESTNET_DEPLOYMENT, deployment/testnet.json, docs/SECURITY-EVIDENCE.md",
      "cell_dep": {
       "out_point": {
        "index": "0x0",
@@ -9002,28 +8971,21 @@
    ],
    "source": {
     "repo": "https://github.com/luongthanhtung03/ckb-session-kit",
-    "commit": "7a7820d14643d9c878217965b8e6c0af1eacd0f6",
+    "commit": "8157a64458ebe20e83b28e71f26331fdd95965e4",
     "paths": [
      "contracts/session-lock/src/main.rs",
      "src/lock.ts",
      "deployment/testnet.json",
      "docs/SECURITY-EVIDENCE.md"
     ],
-    "commit_note": "upstream release 2.7.0 HEAD; contracts/session-lock/src/main.rs gained the deadline return mode in ab003868 (7 Dec 2026), deployed on testnet as 0x9007…652b on 8 Dec 2026. deployment/testnet.json and src/lock.ts TESTNET_DEPLOYMENT name 0x9007; src/lock.ts lists 0xab41 (14 Oct 2026) in TESTNET_LEGACY_DEPLOYMENTS",
+    "commit_note": "commit bumped after docs/SDK work (58 commits); contracts/session-lock/src/main.rs unchanged since before f51f07cc",
     "binary": {
      "status": "unverified",
      "per": [
       {
-       "data_hash": "0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b",
-       "evidence": [
-        "listed in deployment/testnet.json"
-       ],
-       "matches_commit": false
-      },
-      {
        "data_hash": "0xab419466529ea479590d4be7b23580ce2ddc640ba902735c9ad9a22dc64c08ce",
        "evidence": [
-        "listed in src/lock.ts TESTNET_LEGACY_DEPLOYMENTS (legacy 14 Oct 2026 deployment)"
+        "listed in deployment/testnet.json"
        ],
        "matches_commit": false
       }
@@ -9031,7 +8993,7 @@
      "note": "hash appears in the repo only as a deployment record or doc, which does not prove the recorded commit builds this binary (reproducible build not attempted)"
     }
    },
-   "checked_at": "2026-12-15",
+   "checked_at": "2026-10-31",
    "contributors": [
     "luongthanhtung03"
    ],
@@ -9055,26 +9017,6 @@
      "tx": "0x8019404b3708050660b921201ec534cc7f20ef68fa1e836012d33f531066bae5",
      "network": "testnet",
      "name": "Owner sweep ignoring the scope"
-    },
-    {
-     "tx": "0x486daffb3bdf631f4c58590167df08a137c885aa39ec04f889b65a56f67b2402",
-     "network": "testnet",
-     "name": "0x9007: session spend with 88-byte deadline args, since = 24 relative blocks"
-    },
-    {
-     "tx": "0xaae3348e4535ec16fbfa9232e8f42f90d5c49be76938d1671eb2baed0e197700",
-     "network": "testnet",
-     "name": "0x9007: owner sweep of an 88-byte deadline session"
-    },
-    {
-     "tx": "0x33090cd787690bcae515a536aef98c39a63e7b6461a82a4a6323e5652672b278",
-     "network": "testnet",
-     "name": "0x9007: deadline return to the owner, no owner or key input"
-    },
-    {
-     "tx": "0x025005c4c06f2685a7ad36d4a41d7cfdb0a9d7804f25ef2e057ef545f936ed07",
-     "network": "testnet",
-     "name": "0x9007: deadline return rebuilt by the keeper"
     }
    ]
   },

@@ -2,7 +2,7 @@
 
 > Knowledge base of 94 CKB (Nervos) on-chain scripts for AI agents: where each one is deployed on mainnet and testnet (code_hash, hash_type, cell_dep), how to use it (args / cell data / witness byte layouts, the cell transitions it allows, every check it enforces with its error code), and a decoder that explains any transaction in terms of these scripts.
 
-Built from https://github.com/ckb-devrel/community-scripts at commit bfc91806500e0da26ef1515edd8ac86274bbdcba. Everything linked below is plain Markdown or JSON; the bilingual (zh/en) HTML pages for people start at https://ckb-devrel.github.io/community-scripts/index.html.
+Built from https://github.com/ckb-devrel/community-scripts at commit 2d69a362ab25c3b6bb7535a36be9f72f99647fe5. Everything linked below is plain Markdown or JSON; the bilingual (zh/en) HTML pages for people start at https://ckb-devrel.github.io/community-scripts/index.html.
 
 ## Decode a transaction
 
@@ -111,7 +111,7 @@ Only on mainnet, not on testnet: `btc_spv_type_lock`, `ccbtc_asset`, `ickb_logic
 | `xudt` | xUDT | type | `0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95` | data1 | token |
 | `zero_lock` | Zero Lock (all-zero code hash) | lock | `0x0000000000000000000000000000000000000000000000000000000000000000` | data | system |
 
-## Testnet: 79 contracts, 91 deployments
+## Testnet: 79 contracts, 90 deployments
 
 Only on testnet, not on mainnet: `ccc_btc_lock`, `ccc_eth_lock`, `ccc_sol_lock`, `comp_shared_lock`, `crowdcell_campaign`, `crowdcell_campaign_lock`, `crowdcell_pledge`, `crowdcell_pledge_lock`, `crowdcell_receipt`, `groth16_verifier`, `noir_owned_counter`, `noir_private_tally`, `opticrum_lock`, `session_lock`, `shrincs_lock`, `zk_lock`. One row per deployment (a contract can have several code_hashes).
 
@@ -185,7 +185,6 @@ Only on testnet, not on mainnet: `ccc_btc_lock`, `ccc_eth_lock`, `ccc_sol_lock`,
 | `rgbpp_lock` | RGB++ lock | lock | `0x61ca7a4796a4eb19ca4f0d065cb9b10ddcf002f10f7cbb810c706cb6bb5c3248` | type | btc, RGB++ |
 | `rgbpp_lock` | RGB++ lock | lock | `0xd07598deec7ce7b5665310386b4abd06a6d48843e953c5cc2112ad0d5a220364` | type | btc, RGB++ |
 | `secp256k1_blake160` | SECP256K1/blake160 | lock | `0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8` | type | system, identity |
-| `session_lock` | Session lock (session keys) | lock | `0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b` | data2 | identity |
 | `session_lock` | Session lock (session keys) | lock | `0xab419466529ea479590d4be7b23580ce2ddc640ba902735c9ad9a22dc64c08ce` | data2 | identity |
 | `shrincs_lock` | SHRINCS post-quantum lock | lock | `0x387496fafe46562bb3bb2fa4446f1fc1054ba2f1b4df229a88056d5422a196ac` | type | quantum, identity |
 | `single_use_lock` | Single Use Lock | lock | `0x8290467a512e5b9a6b816469b0edabba1f4ac474e28ffdd604c2a7c76446bbaf` | data1 | proxy, ckb-proxy-locks |
@@ -290,7 +289,7 @@ Only on testnet, not on mainnet: `ccc_btc_lock`, `ccc_eth_lock`, `ccc_sol_lock`,
 - [PW lock](https://ckb-devrel.github.io/community-scripts/pw_lock.md) `pw_lock` — lock · identity · mainnet, testnet: `A` Spend with an Ethereum signature; `B` Payment without signature (same as anyone_can_pay)
 - [RGB++ lock](https://ckb-devrel.github.io/community-scripts/rgbpp_lock.md) `rgbpp_lock` — lock · btc, RGB++ · mainnet, testnet: `N → M` Isomorphic transfer (BTC tx drives the CKB tx)
 - [SECP256K1/blake160](https://ckb-devrel.github.io/community-scripts/secp256k1_blake160.md) `secp256k1_blake160` — lock · system, identity · mainnet, testnet: `1 → N` Unlock & spend
-- [Session lock (session keys)](https://ckb-devrel.github.io/community-scripts/session_lock.md) `session_lock` — lock · identity · testnet: `owner` Owner mode: spend anything / revoke; `N → ≤1` Session spend (CKB, any payee); `recipient` Session spend (recipient-scoped, 112B / 160B); `token` Token session (128B / 160B, u128 xUDT/sUDT-like amounts); `return` Return mode (0x9007 only): after the deadline anyone returns the session to the owner
+- [Session lock (session keys)](https://ckb-devrel.github.io/community-scripts/session_lock.md) `session_lock` — lock · identity · testnet: `owner` Owner mode: spend anything / revoke; `N → ≤1` Session spend (CKB, any payee); `recipient` Session spend (recipient-scoped, 112B / 160B); `token` Token session (128B / 160B, u128 xUDT/sUDT-like amounts)
 - [SHRINCS post-quantum lock](https://ckb-devrel.github.io/community-scripts/shrincs_lock.md) `shrincs_lock` — lock · quantum, identity · testnet: `1 → N` SHRINCS signature unlock (stateful 324B / stateless 2568B)
 - [Single Use Lock](https://ckb-devrel.github.io/community-scripts/single_use_lock.md) `single_use_lock` — lock · proxy, ckb-proxy-locks · mainnet, testnet: `A` Spend together with a given OutPoint
 - [Quantum-resistant SPHINCS+ Lock](https://ckb-devrel.github.io/community-scripts/sphincs_lock.md) `sphincs_lock` — lock · quantum, identity · mainnet, testnet: `A` M-of-N SPHINCS+ (SLH-DSA, FIPS 205) multisig unlock; single key is the 1-of-1 case

@@ -4,7 +4,7 @@
 - links: all contracts + tx decoder https://ckb-devrel.github.io/community-scripts/llms.txt · JSON https://ckb-devrel.github.io/community-scripts/contracts.json
 - source: no public source
 - binary vs source: no public source
-- on-chain data checked: 2026-10-20
+- on-chain data checked: 2026-12-14
 
 ## Deployments
 
@@ -23,12 +23,12 @@
 ### testnet — ccc KnownScript.JoyId
 
 - code_hash: `0xd23761b364210735c19c60561d213fb3beae2fd6172743719eff6920e020baac` · hash_type: `type`
-- deployed in tx [`0x4a596d31dc35e88fb1591debbf680b04a44b4a434e3a94453c21ea8950ffb4d9`](https://testnet.explorer.nervos.org/transaction/0x4a596d31dc35e88fb1591debbf680b04a44b4a434e3a94453c21ea8950ffb4d9) (block 18149041) · data_hash `0xd2c0f2f621a337007e046f0ed65f8fe29112c32a00ea1e43c2f8059fd42ca6d7` · type_id args `0x1c9fc299ba0570d077b4d7fb9acff1ccc0de69d369942d82678bae937c44ec30`
+- deployed in tx [`0x862537e61bfb73ce065ec7e7b3a5807d36cf2fdc9d41a215e265ddcfd51fcd8a`](https://testnet.explorer.nervos.org/transaction/0x862537e61bfb73ce065ec7e7b3a5807d36cf2fdc9d41a215e265ddcfd51fcd8a) (block 23340193) · data_hash `0x7821abbf9119f9accc9ba81c4f5d90b69afc4efeaf5886ecf31b2198b10806b7` · type_id args `0x1c9fc299ba0570d077b4d7fb9acff1ccc0de69d369942d82678bae937c44ec30`
 
 ```json
 {
   "script": { "code_hash": "0xd23761b364210735c19c60561d213fb3beae2fd6172743719eff6920e020baac", "hash_type": "type", "args": "<args>" },
-  "cell_dep": { "out_point": { "tx_hash": "0x4dcf3f3b09efac8995d6cbee87c5345e812d310094651e0c3d9a730f32dc9263", "index": "0x0" }, "dep_type": "dep_group" }
+  "cell_dep": { "out_point": { "tx_hash": "0x952c690b8547dea50bfc5dbbf291120fd3a5e1b74af80f0dbaa2db2eb6a01888", "index": "0x0" }, "dep_type": "dep_group" }
 }
 ```
 

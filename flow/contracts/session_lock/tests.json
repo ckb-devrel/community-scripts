@@ -1,4 +1,8 @@
 [{"tx":"0xe2fced3a5d73059465f0b9400acdf0cba3fc27e441b82d1faebcbe44b1b20a8b","net":"testnet","name":"Session spend of exactly max_per_tx (100 CKB), session key only","expect":["session_lock"]},
  {"tx":"0xe53e4ada7f76d847b7e1883115c9b31851d8962e195cc2eb1fdaeb53e6b07653","net":"testnet","name":"Rate-limited cell spent with since = 3 relative blocks","expect":["session_lock"]},
  {"tx":"0xa8d1d98f8fd5b22cab9fd989b58a39995171e7099b1df5df46292c6ca8f94a88","net":"testnet","name":"Token session, recipient-scoped: 3 units to the creator","expect":["session_lock"]},
- {"tx":"0x8019404b3708050660b921201ec534cc7f20ef68fa1e836012d33f531066bae5","net":"testnet","name":"Owner sweep ignoring the scope","expect":["session_lock"]}]
+ {"tx":"0x8019404b3708050660b921201ec534cc7f20ef68fa1e836012d33f531066bae5","net":"testnet","name":"Owner sweep ignoring the scope","expect":["session_lock"]},
+ {"tx":"0x486daffb3bdf631f4c58590167df08a137c885aa39ec04f889b65a56f67b2402","net":"testnet","name":"0x9007: session spend with 88-byte deadline args, since = 24 relative blocks","expect":["session_lock"]},
+ {"tx":"0xaae3348e4535ec16fbfa9232e8f42f90d5c49be76938d1671eb2baed0e197700","net":"testnet","name":"0x9007: owner sweep of an 88-byte deadline session","expect":["session_lock"]},
+ {"tx":"0x33090cd787690bcae515a536aef98c39a63e7b6461a82a4a6323e5652672b278","net":"testnet","name":"0x9007: deadline return to the owner, no owner or key input","expect":["session_lock"]},
+ {"tx":"0x025005c4c06f2685a7ad36d4a41d7cfdb0a9d7804f25ef2e057ef545f936ed07","net":"testnet","name":"0x9007: deadline return rebuilt by the keeper","expect":["session_lock"]}]

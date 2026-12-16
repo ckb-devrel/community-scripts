@@ -9,21 +9,28 @@
   ],
   "source": {
     "repo": "https://github.com/luongthanhtung03/ckb-session-kit",
-    "commit": "8157a64458ebe20e83b28e71f26331fdd95965e4",
+    "commit": "7a7820d14643d9c878217965b8e6c0af1eacd0f6",
     "paths": [
       "contracts/session-lock/src/main.rs",
       "src/lock.ts",
       "deployment/testnet.json",
       "docs/SECURITY-EVIDENCE.md"
     ],
-    "commit_note": "commit bumped after docs/SDK work (58 commits); contracts/session-lock/src/main.rs unchanged since before f51f07cc",
+    "commit_note": "upstream release 2.7.0 HEAD; contracts/session-lock/src/main.rs gained the deadline return mode in ab003868 (7 Dec 2026), deployed on testnet as 0x9007…652b on 8 Dec 2026. deployment/testnet.json and src/lock.ts TESTNET_DEPLOYMENT name 0x9007; src/lock.ts lists 0xab41 (14 Oct 2026) in TESTNET_LEGACY_DEPLOYMENTS",
     "binary": {
       "status": "unverified",
       "per": [
         {
-          "data_hash": "0xab419466529ea479590d4be7b23580ce2ddc640ba902735c9ad9a22dc64c08ce",
+          "data_hash": "0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b",
           "evidence": [
             "listed in deployment/testnet.json"
+          ],
+          "matches_commit": false
+        },
+        {
+          "data_hash": "0xab419466529ea479590d4be7b23580ce2ddc640ba902735c9ad9a22dc64c08ce",
+          "evidence": [
+            "listed in src/lock.ts TESTNET_LEGACY_DEPLOYMENTS (legacy 14 Oct 2026 deployment)"
           ],
           "matches_commit": false
         }
@@ -34,9 +41,30 @@
   "deployments": [
     {
       "network": "testnet",
+      "code_hash": "0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b",
+      "hash_type": "data2",
+      "constant_source": "ckb-session-kit src/lock.ts TESTNET_DEPLOYMENT, deployment/testnet.json",
+      "cell_dep": {
+        "out_point": {
+          "index": "0x0",
+          "tx_hash": "0x33675bdaab6590e3b6ca071c0bfc35e301850fbcfbc5792fbe74ce0859f35360"
+        },
+        "dep_type": "code"
+      },
+      "code_cell": {
+        "index": "0x0",
+        "tx_hash": "0x33675bdaab6590e3b6ca071c0bfc35e301850fbcfbc5792fbe74ce0859f35360"
+      },
+      "type_script": null,
+      "data_hash": "0x900767d9985bf164ddf4c923fa5adcb34e410505595a6a851e76c05cde45652b",
+      "deploy_tx": "0x33675bdaab6590e3b6ca071c0bfc35e301850fbcfbc5792fbe74ce0859f35360",
+      "deploy_block": 23320047
+    },
+    {
+      "network": "testnet",
       "code_hash": "0xab419466529ea479590d4be7b23580ce2ddc640ba902735c9ad9a22dc64c08ce",
       "hash_type": "data2",
-      "constant_source": "ckb-session-kit src/lock.ts TESTNET_DEPLOYMENT, deployment/testnet.json, docs/SECURITY-EVIDENCE.md",
+      "constant_source": "legacy (14 Oct 2026, before the deadline return path; still has live cells on testnet): ckb-session-kit src/lock.ts TESTNET_LEGACY_DEPLOYMENTS",
       "cell_dep": {
         "out_point": {
           "index": "0x0",
@@ -54,5 +82,5 @@
       "deploy_block": 22736207
     }
   ],
-  "checked_at": "2026-10-31"
+  "checked_at": "2026-12-15"
 }
